@@ -88,7 +88,7 @@ class FeedTests(unittest.TestCase):
             <List><Item><Label>1</Label><Text><Language>Nom</Language> (ABC)</Text></Item></List>
             </Schedule><Schedule id="RelatedProvs"><Section>32</Section></Schedule></Regulation>""")
         self.assertEqual(updater.schedule_entries(root),[("1","Nom (ABC)")])
-        root.find(".//Item/Label").text="2"
+        root.find("Schedule/List/Item/Label").text="2"
         with self.assertRaises(RuntimeError):
             updater.schedule_entries(root)
 
