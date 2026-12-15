@@ -80,7 +80,10 @@ class DownloadTests(unittest.TestCase):
 class FeedTests(unittest.TestCase):
     def test_schedule_scope_and_numbering(self):
         import xml.etree.ElementTree as ET
-        root=ET.fromstring("""<Regulation><Schedule>
+        root=ET.fromstring("""<Regulation>
+            <Identification><InstrumentNumber>SOR/2001-360</InstrumentNumber></Identification>
+            <Body><List><Item><Label>1</Label><Text>Interpretation</Text></Item></List></Body>
+            <Schedule>
             <ScheduleFormHeading><Label>SCHEDULE</Label></ScheduleFormHeading>
             <List><Item><Label>1</Label><Text><Language>Nom</Language> (ABC)</Text></Item></List>
             </Schedule><Schedule id="RelatedProvs"><Section>32</Section></Schedule></Regulation>""")
