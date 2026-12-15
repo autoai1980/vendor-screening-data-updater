@@ -103,10 +103,20 @@ def tag(el,name):
 def children(el,name):
     return [x for x in el.iter() if x.tag.rsplit("}",1)[-1]==name]
 
-def canada(src):
+def get_xml(url):
     import xml.etree.ElementTree as ET
-    r=get(src["url"],"application/xml,text/xml")
-    root=ET.fromstring(r.content); out=[]
+    for attempt in range(3):
+        response=get(url,"application/xml,text/xml")
+        try:
+            return response,ET.fromstring(response.content)
+        except ET.ParseError:
+            print(f"Invalid XML: {url}, bytes={len(response.content)}, attempt={attempt+1}",flush=True)
+            if attempt==2:
+                raise
+            time.sleep(5 * (attempt+1))
+
+def canada(src):
+    r,root=get_xml(src["url"]); out=[]
     from collections import Counter
     xml_tags=Counter(node.tag.rsplit("}",1)[-1] for node in root.iter())
     print(json.dumps({"diagnostic":"Canadian XML structure","bytes":len(r.content),
@@ -165,18 +175,39 @@ def terrorist_entities(src):
         out.append(record(src["name"],name,list(dict.fromkeys(aliases)),ref="Criminal Code listed entity",kind="Entity"))
     return out,r
 
+def schedule_entries(root):
+    schedules=[s for s in root.findall("Schedule")
+               if s.findtext("ScheduleFormHeading/Label")=="SCHEDULE"]
+    if (root.tag!="Regulation" or len(schedules)!=1 or
+            root.findtext("Identification/InstrumentNumber")!="SOR/2001-360"):
+        raise RuntimeError("Expected one RIUNRST schedule")
+    unique=[]
+    for item in schedules[0].findall("List/Item"):
+        num=clean(item.findtext("Label"))
+        fields=item.findall("Text")
+        if num!=str(len(unique)+1) or len(fields)!=1:
+            raise RuntimeError(f"Unexpected RIUNRST item: {num}")
+        name=clean("".join(fields[0].itertext()))
+        if len(name)<=2:
+            raise RuntimeError(f"Missing RIUNRST name: {num}")
+        unique.append((num,name))
+    return unique
+
 def riunrst(src):
-    r=get(src["url"],"text/html"); soup=BeautifulSoup(r.content,"html.parser"); main=soup.find("main") or soup
-    names=[]
-    for li in main.select("li"):
-        text=clean(li.get_text(" ",strip=True))
-        m=re.match(r"^(\d+)\s+(.*)$",text)
-        if m and 1<=int(m.group(1))<=100 and len(m.group(2))>2: names.append((m.group(1),m.group(2)))
-    unique=[]; seen=set()
-    for num,name in names:
-        if num not in seen: seen.add(num); unique.append((num,name))
+    r,root=get_xml(src["url"])
+    unique=schedule_entries(root)
     if not 20<=len(unique)<=60: raise RuntimeError(f"Unexpected RIUNRST schedule count: {len(unique)}")
-    return [record(src["name"],n,ref=f"Schedule / {i}",kind="Individual" if re.search(r"\b(born|Mr\.?|Mohammed|Ahmed|Ali|Hassan|Khalid|Usama|Jose)\b",n,re.I) else "Entity") for i,n in unique],r
+    # This Schedule has no type field. Match reviewed names, not generic given names.
+    people={
+        "Khalid Shaikh Mohammed", "Ahmed Al-Mughassil", "Ali Al-Houri",
+        "Ibrahim Al-Yacoub", "Abdel Karim Al-Nasser", "Imad Mugniyah",
+        "Hassan Izz-Al-Din", "Ali Atwa", "Jose Maria Sison", "Ahmed Ismail Yassin",
+        "Imad Khalil Al-Alami", "Usama Hamdan", "Khalid Mishaal", "Musa Abu Marzouk",
+        "Abdel Azia Rantisi", "Assad Ahmad Barakat",
+    }
+    return [record(src["name"],name,ref=f"Schedule / {num}",
+                   kind="Individual" if name.split(" (",1)[0] in people else "Entity")
+            for num,name in unique],r
 
 def world_bank(src,browser):
     page=browser.new_page(user_agent=UA); page.goto(src["url"],wait_until="domcontentloaded",timeout=TIMEOUT*1000)

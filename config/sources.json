@@ -28,9 +28,9 @@
     {
       "id": "ca_riunrst",
       "name": "Regulations Implementing the United Nations Resolutions on the Suppression of Terrorism",
-      "authority": "Justice Laws Website, Government of Canada",
-      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2001-360/FullText.html",
-      "format": "html",
+      "authority": "Department of Justice Canada",
+      "url": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-2001-360.xml",
+      "format": "xml",
       "required": true
     },
     {

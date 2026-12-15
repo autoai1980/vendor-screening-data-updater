@@ -77,5 +77,30 @@ class DownloadTests(unittest.TestCase):
         self.assertEqual(get.call_count,1)
         sleep.assert_not_called()
 
+class FeedTests(unittest.TestCase):
+    def test_schedule_scope_and_numbering(self):
+        import xml.etree.ElementTree as ET
+        root=ET.fromstring("""<Regulation>
+            <Identification><InstrumentNumber>SOR/2001-360</InstrumentNumber></Identification>
+            <Body><List><Item><Label>1</Label><Text>Interpretation</Text></Item></List></Body>
+            <Schedule>
+            <ScheduleFormHeading><Label>SCHEDULE</Label></ScheduleFormHeading>
+            <List><Item><Label>1</Label><Text><Language>Nom</Language> (ABC)</Text></Item></List>
+            </Schedule><Schedule id="RelatedProvs"><Section>32</Section></Schedule></Regulation>""")
+        self.assertEqual(updater.schedule_entries(root),[("1","Nom (ABC)")])
+        root.find("Schedule/List/Item/Label").text="2"
+        with self.assertRaises(RuntimeError):
+            updater.schedule_entries(root)
+
+    @patch.object(updater.time,"sleep")
+    @patch.object(updater,"get")
+    def test_invalid_xml_retry_and_stop(self,get,sleep):
+        import xml.etree.ElementTree as ET
+        bad=Mock(content=b"<!bad")
+        get.side_effect=[bad,Mock(content=b"<root/>"),bad,bad,bad]
+        self.assertEqual(updater.get_xml("test")[1].tag,"root")
+        with self.assertRaises(ET.ParseError):
+            updater.get_xml("test")
+
 if __name__=="__main__":
     unittest.main()
