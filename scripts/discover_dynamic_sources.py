@@ -76,6 +76,14 @@ def inspect_world_bank():
 if __name__ == "__main__":
     inspect_idb()
     inspect_html("https://www.publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx", "terrorist_entities")
-    inspect_html("https://laws-lois.justice.gc.ca/eng/regulations/SOR-2001-360/FullText.html", "riunrst")
+    from pathlib import Path
+    import xml.etree.ElementTree as ET
+    config = json.loads((Path(__file__).resolve().parents[1] / "config/sources.json").read_text())
+    url = next(s["url"] for s in config["sources"] if s["id"] == "ca_riunrst")
+    response = requests.get(url, headers={"User-Agent": UA}, timeout=120)
+    response.raise_for_status()
+    root = ET.fromstring(response.content)
+    print(json.dumps({"riunrst": root.findtext("Identification/InstrumentNumber"),
+                      "schedule_items": len(root.findall("Schedule/List/Item"))}))
     inspect_json_endpoints()
     inspect_world_bank()
