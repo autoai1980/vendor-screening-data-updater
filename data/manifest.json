@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": "official-2026-12-08",
-  "generatedAt": "2026-12-08T18:18:25Z",
-  "recordCount": 9842,
-  "sha256": "4ac4d237e8e406c842d992a5c833e4c00ae27320d44aa10d1729f6f7dc0de685",
+  "datasetVersion": "official-2026-12-15",
+  "generatedAt": "2026-12-15T18:49:23Z",
+  "recordCount": 9814,
+  "sha256": "2d2b7901187b3cd59dcfb8efe0a3e78ecaadd9fe2f69ec22cfb2f405352386d8",
   "dataUrl": "vendor-screening-data.json",
   "sources": [
     {
@@ -11,54 +11,54 @@
       "name": "Global Affairs Canada Consolidated Canadian Autonomous Sanctions List",
       "authority": "Government of Canada",
       "sourceUrl": "https://www.international.gc.ca/world-monde/assets/office_docs/international_relations-relations_internationales/sanctions/sema-lmes.xml",
-      "retrievedAt": "2026-12-08T18:18:16Z",
-      "recordCount": 5823,
-      "contentSha256": "f3b78a12e96d7b7f1598411ec10e1bdfed5118ff85ef41ccccb44122507ce135"
+      "retrievedAt": "2026-12-15T18:49:17Z",
+      "recordCount": 5830,
+      "contentSha256": "38a6c3c5195800d85cd71636aff497049c422fb4e20ec989f666696effdceddf"
     },
     {
       "id": "un_sc_consolidated",
       "name": "United Nations Security Council Consolidated List",
       "authority": "United Nations Security Council",
       "sourceUrl": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
-      "retrievedAt": "2026-12-08T18:18:19Z",
+      "retrievedAt": "2026-12-15T18:49:19Z",
       "recordCount": 1008,
-      "contentSha256": "a68c1927f5420b8f63cbca52c521e96417a68d296b9a22378bba19021ff72e8a"
+      "contentSha256": "215aaccb226db6cf66905d7b30880da19a2acf4ebfa8dad2cd35fbb8746f7261"
     },
     {
       "id": "ca_criminal_code_terrorist_entities",
       "name": "Currently Listed Terrorist Entities",
       "authority": "Public Safety Canada",
       "sourceUrl": "https://www.publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx",
-      "retrievedAt": "2026-12-08T18:18:20Z",
+      "retrievedAt": "2026-12-15T18:49:20Z",
       "recordCount": 89,
       "contentSha256": "06cd2a7721515f3ca91e1afc7e5e3a6bfb151444b3b76c9ebe8dc6508b36bef0"
     },
     {
       "id": "ca_riunrst",
       "name": "Regulations Implementing the United Nations Resolutions on the Suppression of Terrorism",
-      "authority": "Justice Laws Website, Government of Canada",
-      "sourceUrl": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2001-360/FullText.html",
-      "retrievedAt": "2026-12-08T18:18:20Z",
+      "authority": "Department of Justice Canada",
+      "sourceUrl": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-2001-360.xml",
+      "retrievedAt": "2026-12-15T18:49:20Z",
       "recordCount": 36,
-      "contentSha256": "c5e3e8a773dc401185d32fe90651f5aa0a2780384023b2e294d06cc816134d92"
+      "contentSha256": "79038ff906f2e58a6549357f2a48172b0132ddac7e07e3a3c90febdf23bfca1b"
     },
     {
       "id": "world_bank_debarments",
       "name": "World Bank Listing of Ineligible Firms and Individuals",
       "authority": "World Bank",
       "sourceUrl": "https://www.worldbank.org/en/projects-operations/procurement/debarred-firms",
-      "retrievedAt": "2026-12-08T18:18:24Z",
-      "recordCount": 1541,
-      "contentSha256": "ef5a24e56afdcbb37482e8f8fab86a926ff39e879d34199cf99604cf614e377b"
+      "retrievedAt": "2026-12-15T18:49:23Z",
+      "recordCount": 1517,
+      "contentSha256": "2dcb367ef83ee2ec4469c6f4c5763bb32b577cf10fc700f18bcaf0434c67818b"
     },
     {
       "id": "idb_sanctions",
       "name": "Dataset of Sanctioned Firms and Individuals",
       "authority": "Inter-American Development Bank",
       "sourceUrl": "https://data.iadb.org/datastore/dump/cd0bd9ac-18c6-44bc-8592-9be468c2efd9",
-      "retrievedAt": "2026-12-08T18:18:24Z",
-      "recordCount": 1345,
-      "contentSha256": "ef5f25c3f36ff141a5758e7639d8af76c6449bae24ab9e953bb19e0844c1e878"
+      "retrievedAt": "2026-12-15T18:49:23Z",
+      "recordCount": 1334,
+      "contentSha256": "39bf5e7c3145b42ed089453eb4de1e6612a34ede3b2bcb2791f3e5a6264cfe8b"
     }
   ]
 }
