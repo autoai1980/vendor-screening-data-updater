@@ -178,7 +178,8 @@ def terrorist_entities(src):
 def schedule_entries(root):
     schedules=[s for s in root.findall("Schedule")
                if s.findtext("ScheduleFormHeading/Label")=="SCHEDULE"]
-    if root.tag!="Regulation" or len(schedules)!=1:
+    if (root.tag!="Regulation" or len(schedules)!=1 or
+            root.findtext("Identification/InstrumentNumber")!="SOR/2001-360"):
         raise RuntimeError("Expected one RIUNRST schedule")
     unique=[]
     for item in schedules[0].findall("List/Item"):
@@ -196,7 +197,17 @@ def riunrst(src):
     r,root=get_xml(src["url"])
     unique=schedule_entries(root)
     if not 20<=len(unique)<=60: raise RuntimeError(f"Unexpected RIUNRST schedule count: {len(unique)}")
-    return [record(src["name"],n,ref=f"Schedule / {i}",kind="Individual" if re.search(r"\b(born|Mr\.?|Mohammed|Ahmed|Ali|Hassan|Khalid|Usama|Jose)\b",n,re.I) else "Entity") for i,n in unique],r
+    # This Schedule has no type field. Match reviewed names, not generic given names.
+    people={
+        "Khalid Shaikh Mohammed", "Ahmed Al-Mughassil", "Ali Al-Houri",
+        "Ibrahim Al-Yacoub", "Abdel Karim Al-Nasser", "Imad Mugniyah",
+        "Hassan Izz-Al-Din", "Ali Atwa", "Jose Maria Sison", "Ahmed Ismail Yassin",
+        "Imad Khalil Al-Alami", "Usama Hamdan", "Khalid Mishaal", "Musa Abu Marzouk",
+        "Abdel Azia Rantisi", "Assad Ahmad Barakat",
+    }
+    return [record(src["name"],name,ref=f"Schedule / {num}",
+                   kind="Individual" if name.split(" (",1)[0] in people else "Entity")
+            for num,name in unique],r
 
 def world_bank(src,browser):
     page=browser.new_page(user_agent=UA); page.goto(src["url"],wait_until="domcontentloaded",timeout=TIMEOUT*1000)
