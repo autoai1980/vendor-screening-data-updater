@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": "official-2026-12-15",
-  "generatedAt": "2026-12-15T18:49:23Z",
+  "datasetVersion": "official-2026-12-16",
+  "generatedAt": "2026-12-16T02:17:04Z",
   "recordCount": 9814,
-  "sha256": "2d2b7901187b3cd59dcfb8efe0a3e78ecaadd9fe2f69ec22cfb2f405352386d8",
+  "sha256": "534fe7c8a713196e7ae8610d13d49b932d01b21a277870d6d4b58b4dc8ab706a",
   "dataUrl": "vendor-screening-data.json",
   "sources": [
     {
@@ -11,7 +11,7 @@
       "name": "Global Affairs Canada Consolidated Canadian Autonomous Sanctions List",
       "authority": "Government of Canada",
       "sourceUrl": "https://www.international.gc.ca/world-monde/assets/office_docs/international_relations-relations_internationales/sanctions/sema-lmes.xml",
-      "retrievedAt": "2026-12-15T18:49:17Z",
+      "retrievedAt": "2026-12-16T02:16:58Z",
       "recordCount": 5830,
       "contentSha256": "38a6c3c5195800d85cd71636aff497049c422fb4e20ec989f666696effdceddf"
     },
@@ -20,16 +20,16 @@
       "name": "United Nations Security Council Consolidated List",
       "authority": "United Nations Security Council",
       "sourceUrl": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
-      "retrievedAt": "2026-12-15T18:49:19Z",
+      "retrievedAt": "2026-12-16T02:16:59Z",
       "recordCount": 1008,
-      "contentSha256": "215aaccb226db6cf66905d7b30880da19a2acf4ebfa8dad2cd35fbb8746f7261"
+      "contentSha256": "0a647a54e22b483bc602889acbff278abf310786c71ad96b7ec9adabddac79aa"
     },
     {
       "id": "ca_criminal_code_terrorist_entities",
       "name": "Currently Listed Terrorist Entities",
       "authority": "Public Safety Canada",
       "sourceUrl": "https://www.publicsafety.gc.ca/cnt/ntnl-scrt/cntr-trrrsm/lstd-ntts/crrnt-lstd-ntts-en.aspx",
-      "retrievedAt": "2026-12-15T18:49:20Z",
+      "retrievedAt": "2026-12-16T02:16:59Z",
       "recordCount": 89,
       "contentSha256": "06cd2a7721515f3ca91e1afc7e5e3a6bfb151444b3b76c9ebe8dc6508b36bef0"
     },
@@ -38,7 +38,7 @@
       "name": "Regulations Implementing the United Nations Resolutions on the Suppression of Terrorism",
       "authority": "Department of Justice Canada",
       "sourceUrl": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-2001-360.xml",
-      "retrievedAt": "2026-12-15T18:49:20Z",
+      "retrievedAt": "2026-12-16T02:16:59Z",
       "recordCount": 36,
       "contentSha256": "79038ff906f2e58a6549357f2a48172b0132ddac7e07e3a3c90febdf23bfca1b"
     },
@@ -47,16 +47,16 @@
       "name": "World Bank Listing of Ineligible Firms and Individuals",
       "authority": "World Bank",
       "sourceUrl": "https://www.worldbank.org/en/projects-operations/procurement/debarred-firms",
-      "retrievedAt": "2026-12-15T18:49:23Z",
+      "retrievedAt": "2026-12-16T02:17:03Z",
       "recordCount": 1517,
-      "contentSha256": "2dcb367ef83ee2ec4469c6f4c5763bb32b577cf10fc700f18bcaf0434c67818b"
+      "contentSha256": "adde41ae86c5987154f278a45ed180d5fc73281202639483c065886a68833c3c"
     },
     {
       "id": "idb_sanctions",
       "name": "Dataset of Sanctioned Firms and Individuals",
       "authority": "Inter-American Development Bank",
       "sourceUrl": "https://data.iadb.org/datastore/dump/cd0bd9ac-18c6-44bc-8592-9be468c2efd9",
-      "retrievedAt": "2026-12-15T18:49:23Z",
+      "retrievedAt": "2026-12-16T02:17:04Z",
       "recordCount": 1334,
       "contentSha256": "39bf5e7c3145b42ed089453eb4de1e6612a34ede3b2bcb2791f3e5a6264cfe8b"
     }
