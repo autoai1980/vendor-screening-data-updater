@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "fromDatasetVersion": "official-2026-12-16",
+  "toDatasetVersion": "official-2026-12-17",
+  "generatedAt": "2026-12-17T12:58:12Z",
+  "addedCount": 3,
+  "removedCount": 3,
+  "addedRecords": [
+    [
+      7278,
+      "World Bank Listing of Ineligible Firms and Individuals",
+      "DARCHEVILLE CONSTRUCTION EQUIPMENT SALES LTD.*695",
+      "",
+      "",
+      "SAN SOUCI, CASTRIES ST. LUCIA. BONNE TERRE, P.O. BOX 1865, GRIS ISLET",
+      "",
+      "St. Lucia",
+      "17-Jun-2025",
+      "Ongoing",
+      "",
+      [],
+      [],
+      "Firm / individual",
+      [
+        "World Bank Listing of Ineligible Firms and Individuals"
+      ]
+    ],
+    [
+      7281,
+      "World Bank Listing of Ineligible Firms and Individuals",
+      "RELIABLE MOTOR LTD.*694",
+      "",
+      "",
+      "SAN SOUCI, CASTRIES ST. LUCIA. BONNE TERRE, P.O. BOX 1865, GRIS ISLET",
+      "",
+      "St. Lucia",
+      "17-Jun-2025",
+      "Ongoing",
+      "",
+      [],
+      [],
+      "Firm / individual",
+      [
+        "World Bank Listing of Ineligible Firms and Individuals"
+      ]
+    ],
+    [
+      7284,
+      "World Bank Listing of Ineligible Firms and Individuals",
+      "COMPUTER AND ELECTRICAL SERVICES LTD. ST. LUCIA*694",
+      "",
+      "",
+      "SAN SOUCI, CASTRIES ST. LUCIA. BONNE TERRE, P. O. BOX 1865, GRIS ISLET",
+      "",
+      "St. Lucia",
+      "17-Jun-2025",
+      "Ongoing",
+      "",
+      [],
+      [],
+      "Firm / individual",
+      [
+        "World Bank Listing of Ineligible Firms and Individuals"
+      ]
+    ]
+  ],
+  "removedRecords": [
+    [
+      7280,
+      "World Bank Listing of Ineligible Firms and Individuals",
+      "COMPUTER AND ELECTRICAL SERVICES LTD. ST. LUCIA*694",
+      "",
+      "",
+      "SAN SOUCI, CASTRIES ST. LUCIA. BONNE TERRE, P. O. BOX 1865, GRIS ISLET",
+      "",
+      "St. Lucia",
+      "17-Jun-2025",
+      "16-Dec-2026",
+      "",
+      [],
+      [],
+      "Firm / individual",
+      [
+        "World Bank Listing of Ineligible Firms and Individuals"
+      ]
+    ],
+    [
+      7284,
+      "World Bank Listing of Ineligible Firms and Individuals",
+      "RELIABLE MOTOR LTD.*694",
+      "",
+      "",
+      "SAN SOUCI, CASTRIES ST. LUCIA. BONNE TERRE, P.O. BOX 1865, GRIS ISLET",
+      "",
+      "St. Lucia",
+      "17-Jun-2025",
+      "16-Dec-2026",
+      "",
+      [],
+      [],
+      "Firm / individual",
+      [
+        "World Bank Listing of Ineligible Firms and Individuals"
+      ]
+    ],
+    [
+      7281,
+      "World Bank Listing of Ineligible Firms and Individuals",
+      "DARCHEVILLE CONSTRUCTION EQUIPMENT SALES LTD.*695",
+      "",
+      "",
+      "SAN SOUCI, CASTRIES ST. LUCIA. BONNE TERRE, P.O. BOX 1865, GRIS ISLET",
+      "",
+      "St. Lucia",
+      "17-Jun-2025",
+      "16-Dec-2026",
+      "",
+      [],
+      [],
+      "Firm / individual",
+      [
+        "World Bank Listing of Ineligible Firms and Individuals"
+      ]
+    ]
+  ]
+}
